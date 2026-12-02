@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import time
 from typing import Any, Callable
 
 from homeassistant.components.sensor import (
@@ -12,13 +13,8 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import (
-    CONCENTRATION_PARTS_PER_BILLION,
-    CONCENTRATION_PARTS_PER_MILLION,
-    PERCENTAGE,
-    UnitOfTemperature,
-)
-from homeassistant.core import HomeAssistant
+from homeassistant.const import PERCENTAGE, UnitOfTemperature
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -26,7 +22,24 @@ from .const import DOMAIN
 from .entity import KlimatronikEntity
 
 
+try:
+    from homeassistant.const import UnitOfRatio
+
+    PARTS_PER_MILLION = UnitOfRatio.PARTS_PER_MILLION
+    PARTS_PER_BILLION = UnitOfRatio.PARTS_PER_BILLION
+except ImportError:  # Home Assistant before UnitOfRatio was introduced.
+    from homeassistant.const import (
+        CONCENTRATION_PARTS_PER_BILLION as PARTS_PER_BILLION,
+        CONCENTRATION_PARTS_PER_MILLION as PARTS_PER_MILLION,
+    )
+
+
 ValueFn = Callable[[dict[str, Any]], Any]
+
+# The device streams telemetry every few seconds and its measurements are
+# noisy, so nearly every update is a new state. Writing each one floods the
+# recorder; measurement sensors write at most this often instead.
+MEASUREMENT_MIN_WRITE_INTERVAL = 60.0
 
 DEFAULT_TEMP_PROBE_MAP = {
     "inflow_inlet": "jt3",
@@ -137,7 +150,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     KlimatronikSensorDescription(
         key="co2",
         name="CO2",
-        native_unit_of_measurement=CONCENTRATION_PARTS_PER_MILLION,
+        native_unit_of_measurement=PARTS_PER_MILLION,
         device_class=SensorDeviceClass.CO2,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _decoded_value(data, "mq1.sgp30.eCO2"),
@@ -146,7 +159,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
         key="tvoc",
         name="TVOC",
         icon="mdi:molecule",
-        native_unit_of_measurement=CONCENTRATION_PARTS_PER_BILLION,
+        native_unit_of_measurement=PARTS_PER_BILLION,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _decoded_value(data, "mq1.sgp30.TVOC"),
     ),
@@ -300,6 +313,24 @@ class KlimatronikSensor(KlimatronikEntity, SensorEntity):
         super().__init__(coordinator)
         self.entity_description = description
         self._attr_unique_id = f"{entry_id}_{description.key}"
+        self._last_write: float | None = None
+        self._last_write_available: bool | None = None
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        """Write state, throttling measurement sensors (see constant above)."""
+        if self.entity_description.state_class == SensorStateClass.MEASUREMENT:
+            now = time.monotonic()
+            available = self.available
+            if (
+                self._last_write is not None
+                and available == self._last_write_available
+                and now - self._last_write < MEASUREMENT_MIN_WRITE_INTERVAL
+            ):
+                return
+            self._last_write = now
+            self._last_write_available = available
+        self.async_write_ha_state()
 
     @property
     def native_value(self) -> Any:
