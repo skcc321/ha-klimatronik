@@ -29,7 +29,7 @@ class KlimatronikModeSelect(KlimatronikEntity, SelectEntity):
     def __init__(self, coordinator, entry_id: str) -> None:
         super().__init__(coordinator)
         self._attr_unique_id = f"{entry_id}_mode_command"
-        self._attr_name = "Mode"
+        self._attr_translation_key = "mode"
         self._attr_icon = "mdi:tune-variant"
 
     @property

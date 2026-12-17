@@ -97,5 +97,99 @@
         }
       }
     }
+  },
+  "entity": {
+    "fan": {
+      "ventilation": {
+        "name": "Вентиляція",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Авто",
+              "manual": "Ручний",
+              "turbo": "Турбо",
+              "quiet": "Тихий"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Режим",
+        "state": {
+          "off": "Вимкнено",
+          "auto": "Авто",
+          "manual": "Ручний",
+          "turbo": "Турбо",
+          "quiet": "Тихий"
+        }
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Режим"
+      },
+      "temperature_inside": {
+        "name": "Температура в приміщенні"
+      },
+      "temperature_outside": {
+        "name": "Температура надворі"
+      },
+      "humidity_inside": {
+        "name": "Вологість у приміщенні"
+      },
+      "co2": {
+        "name": "CO2"
+      },
+      "tvoc": {
+        "name": "TVOC"
+      },
+      "fan_inflow_rpm": {
+        "name": "Оберти вентилятора припливу"
+      },
+      "fan_outflow_rpm": {
+        "name": "Оберти вентилятора витяжки"
+      },
+      "inflow_inlet_temperature": {
+        "name": "Температура на вході припливу"
+      },
+      "inflow_outlet_temperature": {
+        "name": "Температура на виході припливу"
+      },
+      "outflow_inlet_temperature": {
+        "name": "Температура на вході витяжки"
+      },
+      "outflow_outlet_temperature": {
+        "name": "Температура на виході витяжки"
+      },
+      "efficiency_coeff": {
+        "name": "Коефіцієнт ефективності"
+      },
+      "fan_inflow_pwm": {
+        "name": "ШІМ вентилятора припливу"
+      },
+      "fan_outflow_pwm": {
+        "name": "ШІМ вентилятора витяжки"
+      },
+      "ambient_light": {
+        "name": "Освітленість"
+      },
+      "turbo_duration": {
+        "name": "Тривалість турбо"
+      },
+      "heater_state": {
+        "name": "Стан нагрівача"
+      },
+      "defroster_state": {
+        "name": "Стан розморожування"
+      },
+      "alarm_state": {
+        "name": "Стан тривоги"
+      },
+      "servo_state": {
+        "name": "Стан сервоприводу"
+      }
+    }
   }
 }

@@ -97,5 +97,99 @@
         }
       }
     }
+  },
+  "entity": {
+    "fan": {
+      "ventilation": {
+        "name": "Ventilation",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "manual": "Manual",
+              "turbo": "Turbo",
+              "quiet": "Quiet"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "off": "Off",
+          "auto": "Auto",
+          "manual": "Manual",
+          "turbo": "Turbo",
+          "quiet": "Quiet"
+        }
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Mode"
+      },
+      "temperature_inside": {
+        "name": "Temperature Inside"
+      },
+      "temperature_outside": {
+        "name": "Temperature Outside"
+      },
+      "humidity_inside": {
+        "name": "Humidity Inside"
+      },
+      "co2": {
+        "name": "CO2"
+      },
+      "tvoc": {
+        "name": "TVOC"
+      },
+      "fan_inflow_rpm": {
+        "name": "Fan Inflow RPM"
+      },
+      "fan_outflow_rpm": {
+        "name": "Fan Outflow RPM"
+      },
+      "inflow_inlet_temperature": {
+        "name": "Inflow Inlet Temperature"
+      },
+      "inflow_outlet_temperature": {
+        "name": "Inflow Outlet Temperature"
+      },
+      "outflow_inlet_temperature": {
+        "name": "Outflow Inlet Temperature"
+      },
+      "outflow_outlet_temperature": {
+        "name": "Outflow Outlet Temperature"
+      },
+      "efficiency_coeff": {
+        "name": "Efficiency Coeff"
+      },
+      "fan_inflow_pwm": {
+        "name": "Fan Inflow PWM"
+      },
+      "fan_outflow_pwm": {
+        "name": "Fan Outflow PWM"
+      },
+      "ambient_light": {
+        "name": "Ambient Light"
+      },
+      "turbo_duration": {
+        "name": "Turbo Duration"
+      },
+      "heater_state": {
+        "name": "Heater State"
+      },
+      "defroster_state": {
+        "name": "Defroster State"
+      },
+      "alarm_state": {
+        "name": "Alarm State"
+      },
+      "servo_state": {
+        "name": "Servo State"
+      }
+    }
   }
 }

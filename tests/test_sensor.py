@@ -42,6 +42,7 @@ def _install_sensor_stubs() -> None:
     class SensorEntityDescription:
         key: str
         name: str | None = None
+        translation_key: str | None = None
         icon: str | None = None
         device_class: SensorDeviceClass | None = None
         state_class: SensorStateClass | None = None
