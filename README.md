@@ -21,6 +21,11 @@ This repository contains the standalone integration code in:
   - percentage speed
   - preset modes: `auto`, `manual`, `turbo`, `quiet`
 - Sensor entities for temperatures, humidity, CO2, TVOC, fan RPM and related values
+- English and Ukrainian translations for setup, options, entity names, the mode
+  select's options and the fan's preset modes. Entity names follow the Home
+  Assistant server language (`Settings -> System -> General -> Language`);
+  entity IDs do not change when it does. Keep `translations/en.json` and
+  `translations/uk.json` with the same keys (`tests/test_translations.py`).
 
 ## Installation
 

@@ -118,14 +118,14 @@ class KlimatronikSensorDescription(SensorEntityDescription):
 SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     KlimatronikSensorDescription(
         key="mode",
-        name="Mode",
+        translation_key="mode",
         icon="mdi:tune-variant",
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda data: data.get("mode"),
     ),
     KlimatronikSensorDescription(
         key="temp_inside_c",
-        name="Temperature Inside",
+        translation_key="temperature_inside",
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -133,7 +133,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="temp_outside_c",
-        name="Temperature Outside",
+        translation_key="temperature_outside",
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -141,7 +141,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="humidity_inside_pct",
-        name="Humidity Inside",
+        translation_key="humidity_inside",
         native_unit_of_measurement=PERCENTAGE,
         device_class=SensorDeviceClass.HUMIDITY,
         state_class=SensorStateClass.MEASUREMENT,
@@ -149,7 +149,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="co2",
-        name="CO2",
+        translation_key="co2",
         native_unit_of_measurement=PARTS_PER_MILLION,
         device_class=SensorDeviceClass.CO2,
         state_class=SensorStateClass.MEASUREMENT,
@@ -157,7 +157,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="tvoc",
-        name="TVOC",
+        translation_key="tvoc",
         icon="mdi:molecule",
         native_unit_of_measurement=PARTS_PER_BILLION,
         state_class=SensorStateClass.MEASUREMENT,
@@ -165,7 +165,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="fan_inflow_rpm",
-        name="Fan Inflow RPM",
+        translation_key="fan_inflow_rpm",
         icon="mdi:fan",
         native_unit_of_measurement="rpm",
         state_class=SensorStateClass.MEASUREMENT,
@@ -174,7 +174,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="fan_outflow_rpm",
-        name="Fan Outflow RPM",
+        translation_key="fan_outflow_rpm",
         icon="mdi:fan",
         native_unit_of_measurement="rpm",
         state_class=SensorStateClass.MEASUREMENT,
@@ -183,7 +183,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="temp_inflow_inlet_c",
-        name="Inflow Inlet Temperature",
+        translation_key="inflow_inlet_temperature",
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -192,7 +192,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="temp_inflow_outlet_c",
-        name="Inflow Outlet Temperature",
+        translation_key="inflow_outlet_temperature",
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -201,7 +201,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="temp_outflow_inlet_c",
-        name="Outflow Inlet Temperature",
+        translation_key="outflow_inlet_temperature",
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -210,7 +210,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="temp_outflow_outlet_c",
-        name="Outflow Outlet Temperature",
+        translation_key="outflow_outlet_temperature",
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -219,7 +219,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="efficiency_coeff_pct",
-        name="Efficiency Coeff",
+        translation_key="efficiency_coeff",
         icon="mdi:percent-circle-outline",
         native_unit_of_measurement=PERCENTAGE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -227,7 +227,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="fan_inflow_pwm",
-        name="Fan Inflow PWM",
+        translation_key="fan_inflow_pwm",
         icon="mdi:fan-chevron-up",
         native_unit_of_measurement="pwm",
         state_class=SensorStateClass.MEASUREMENT,
@@ -236,7 +236,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="fan_outflow_pwm",
-        name="Fan Outflow PWM",
+        translation_key="fan_outflow_pwm",
         icon="mdi:fan-chevron-down",
         native_unit_of_measurement="pwm",
         state_class=SensorStateClass.MEASUREMENT,
@@ -245,7 +245,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="light",
-        name="Ambient Light",
+        translation_key="ambient_light",
         icon="mdi:brightness-6",
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
@@ -253,7 +253,7 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="turbo_duration_s",
-        name="Turbo Duration",
+        translation_key="turbo_duration",
         icon="mdi:timer-outline",
         native_unit_of_measurement="s",
         entity_category=EntityCategory.DIAGNOSTIC,
@@ -261,25 +261,25 @@ SENSORS: tuple[KlimatronikSensorDescription, ...] = (
     ),
     KlimatronikSensorDescription(
         key="heater_state",
-        name="Heater State",
+        translation_key="heater_state",
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda data: _decoded_value(data, "heater_state"),
     ),
     KlimatronikSensorDescription(
         key="defroster_state",
-        name="Defroster State",
+        translation_key="defroster_state",
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda data: _decoded_value(data, "defroster_state"),
     ),
     KlimatronikSensorDescription(
         key="alarm_state",
-        name="Alarm State",
+        translation_key="alarm_state",
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda data: _decoded_value(data, "alarm_state"),
     ),
     KlimatronikSensorDescription(
         key="servo_state",
-        name="Servo State",
+        translation_key="servo_state",
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda data: _decoded_value(data, "servo_state"),
     ),
